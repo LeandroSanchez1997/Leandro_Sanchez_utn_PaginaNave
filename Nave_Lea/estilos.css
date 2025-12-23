@@ -1,0 +1,417 @@
+
+:root {
+    --primary-color: #652bdf; /* Violeta Nave */
+    --primary-dark: #360c72;  /* Violeta oscuro (Banner/Hover) */
+    --accent-color: #9a2bf8;  /* Lila maso */
+    --bg-light: #fcfbff;
+    --text-color: #333;
+    --white: #ffffff;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding-top: 80px; /* Para no quedar tapado por el header fijo */
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+img { max-width: 100%; display: block; }
+
+/* --- 2. Header (Modificado) --- */
+.header {
+    background-color: var(--white);
+    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* <--- ESTO ES IMPORTANTE PARA EL LOGO CENTRADO */
+}
+
+.header-logo img {
+    height: 35px;
+    width: auto;
+}
+
+/* Menú y Logo Móvil (Ocultos por defecto en PC) */
+.nav-mobile-button-menu {
+    display: none; /* Se oculta en PC */
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+.a-logo-02 {
+    display: none; /* El logo móvil se oculta en PC */
+}
+
+/* Navegación Desktop */
+.header-nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+.header-nav a {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.header-nav a:hover {
+    color: var(--primary-color);
+    background-color: #f3f0ff;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Botones estilo Nave */
+.btn-outline {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-outline:hover {
+    background-color: #e4d7ff;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* --- 3. Bienvenida (Tus clases: .bienvenida, .box) --- */
+.bienvenida {
+    text-align: center;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bienvenida h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.contenedor-box {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: var(--white);
+    border: 1px solid #fff; /* Borde sutil */
+    border-radius: 12px;
+    padding: 30px;
+    flex: 1;
+    min-width: 280px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    border-color: #eee;
+}
+
+.icono-box {
+    width: 50px;
+    height: 50px;
+    background-color: #f0eafc;
+    color: var(--primary-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.box h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.box p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* --- 4. Historias (Banner Violeta) --- */
+.historias {
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: var(--primary-dark);
+    border-radius: 40px;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--white);
+    width: 90%;
+}
+
+.historias h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.historias i {
+    color: var(--accent-color);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary-color);
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.btn-white:hover {
+    background-color: #090909;
+    padding: 10px 18px; 
+    border-radius: 50px; 
+    transition: all 0.3s ease; 
+    }
+
+/* --- 5. Cobro Ideal (Estilo tarjeta horizontal) --- */
+.cobro_ideal {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.cobro_ideal h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.cobro_ideal h4 {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-bottom: 40px;
+    color: #a5a5a5;
+}
+
+/* Estilo para las cajas horizontales (QR, Terminal) */
+.card-horizontal {
+    background-color: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.card-horizontal.reverse {
+    flex-direction: row-reverse; /* Alternar imagen izquierda/derecha */
+}
+
+.card-content {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.card-content a {
+    display: inline-flex;
+    background-color:var(--primary-color) !important;
+    color: var(--white) !important;
+    padding: 12px 32px;    
+    border-radius: 50px;  
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.card-content a:hover {
+    background-color: var(--primary-dark) !important;
+    color: var(--white) !important;
+    transform: none;
+}
+
+.card-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.card-content p {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.card-content a {
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 10px 18px; 
+    border-radius: 50px; 
+    transition: all 0.3s ease; /* Suaviza el cambio de color */
+    }
+
+.card-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.card-img img {
+    max-height: 250px;
+    transition: transform 0.5s ease;
+}
+
+.card-img img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* --- 6. Footer (Tu clase .fotter) --- */
+.fotter {
+    background-color: var(--white);
+    border-top: 1px solid #eee;
+    padding: 50px 20px;
+    margin-top: 50px;
+}
+
+.fotter-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr 1fr 1fr; /* Distribución columnas */
+    gap: 30px;
+}
+
+.fotter_logo img {
+    width: 40px;
+}
+
+.fotter-col h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.fotter-col ul li {
+    margin-bottom: 10px;
+}
+
+.fotter-col a {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.fotter-col a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* --- 7. Responsive (Celular y Tablet) --- */
+@media (max-width: 992px) { /* Usamos 992px para que cambie antes (tablet) */
+    
+    /* 1. Ocultar cosas de Escritorio */
+    .header-nav, 
+    .header-actions, 
+    .header-logo { /* Ocultamos el logo de escritorio */
+        display: none;
+    }
+
+    /* 2. Mostrar Botón Hamburguesa */
+    .nav-mobile-button-menu {
+        display: block;
+        z-index: 20; /* Asegura que quede clickeable */
+    }
+
+    /* 3. Mostrar y CENTRAR Logo Móvil */
+    .a-logo-02 {
+        display: block;
+        position: absolute;  /* Se sale del flujo normal */
+        left: 50%;           /* Se mueve a la mitad de la pantalla */
+        top: 50%;            /* Se centra verticalmente */
+        transform: translate(-50%, -50%); /* TRUCO MÁGICO: Se centra exacto */
+    }
+
+    .a-logo-02 img {
+        height: 30px; /* Ajusta tamaño logo móvil si hace falta */
+    }
+
+    /* Ajustes generales del cuerpo */
+    .header-inner { 
+        padding: 0 20px; 
+    }
+    
+    .historias { flex-direction: column; text-align: center; gap: 20px; padding: 30px; }
+    
+    .card-horizontal, .card-horizontal.reverse {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 20px;
+    }
+    .card-content { padding: 0; }
+    .card-img { margin-bottom: 20px; }
+    
+    .fotter-inner { grid-template-columns: 1fr; text-align: center; }
+    .fotter_logo { display: flex; justify-content: center; margin-bottom: 20px; }
+}
+
+
+
+
+
+
+
+
+
